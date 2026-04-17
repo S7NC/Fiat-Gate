@@ -1,0 +1,19 @@
+{
+  "name": "nostr-boutique",
+  "title": "Nostr Boutique",
+  "description": "Nostr-powered boutique storefront for merchant inventories and checkout.",
+  "commands": [
+    "npm",
+    "npx"
+  ],
+  "uri": "git+https://github.com/S7NC/Nostr-Boutique-Napp.git",
+  "image": "https://raw.githubusercontent.com/S7NC/Nostr-Boutique-Napp/main/public/nuxtstack-cover.png",
+  "license": "MIT",
+  "tech": [
+    "vue",
+    "nuxt",
+    "tailwindcss",
+    "vite",
+    "javascript"
+  ]
+}
