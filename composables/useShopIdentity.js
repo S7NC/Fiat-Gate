@@ -58,8 +58,9 @@ export const useShopIdentity = () => {
   const resolveIdentity = async () => {
     const config = await loadLocalConfig()
     const host = process.client ? window.location.hostname : ''
+    const isLocal = isLocalHost(host)
 
-    const hostNpub = process.client && !isLocalHost(host)
+    const hostNpub = process.client && !isLocal
       ? extractNpubFromHost(host)
       : null
 
@@ -72,7 +73,12 @@ export const useShopIdentity = () => {
       merchantNpub,
       merchantPubkey: parsePubkey(merchantNpub),
       discoveryRelays,
-      source: hostNpub ? 'hostname' : 'local-config'
+      source: hostNpub ? 'hostname' : 'local-config',
+      localProfileOverrides: isLocal
+        ? {
+            paypal: String(config.paypal || '').trim()
+          }
+        : null
     }
   }
 

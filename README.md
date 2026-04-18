@@ -35,6 +35,8 @@ npm run dev
 
 Local merchant config lives in `public/shop-config.json`.
 
+For localhost testing you can also set `paypal` in `public/shop-config.json`. This override is only used on localhost; deployed sites still rely on the merchant's `kind:0` metadata.
+
 ## Build And Test
 
 ```bash

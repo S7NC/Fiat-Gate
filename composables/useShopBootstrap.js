@@ -108,6 +108,10 @@ export const useShopBootstrap = () => {
         const merchantThemeMode = merchantTheme
           ? (applyMerchantThemeToDocument(merchantTheme) || '')
           : ''
+        const merchantProfileWithLocalOverrides = {
+          ...(merchantProfile || {}),
+          ...(identity.localProfileOverrides || {})
+        }
 
         if (!merchantTheme) {
           clearMerchantThemeFromDocument()
@@ -121,7 +125,7 @@ export const useShopBootstrap = () => {
           statusText: '',
           identity,
           relayMap,
-          merchantProfile,
+          merchantProfile: merchantProfileWithLocalOverrides,
           products,
           merchantTheme,
           merchantThemeSource,
